@@ -4,7 +4,7 @@
 
 模板文件的结构, 如下表所示:
  \begin{table}[ht]\centering
-\begin{tabular}{r|r|l}
+\begin{tabularx}{\linewidth}{r|r|L}
 	\hline\hline
 	\multicolumn{2}{l|}{main.tex }       & 主文档. 在其中填写首页信息、正文引用、参考文献引用             \\ \hline
                                     & chapter$x$.tex & 第$x$章节正文            \\ \cline{2-3}
@@ -14,7 +14,7 @@
 	\multicolumn{2}{l|}{figures 文件夹}                  & 存放图片文件               \\ \hline
     \multicolumn{2}{l|}{ref 文件夹}                  & 存放bib参考文献文件                   \\ \hline
 	\multicolumn{2}{l|}{WHUExperiment.cls }             & 定义文档格式的 class file, 不可删除 \\ \hline\hline
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 无需也不要改变、移动上述文档的位置。
@@ -30,7 +30,7 @@
   分别填写 (1) 中文摘要，(2) 实验结论。并根据实际情况创建chapter tex文件书写正文。
   \item[Step 3]  打开主文档，在正文部分修改include的文件，注意此时不需要tex后缀名。
   \item[Step 4]  导入bib参考文献，在文档中引用。 
-  \item[Step 5]  使用 XeLaTeX 编译。
+  \item[Step 5]  在项目根目录运行 \verb|latexmk -xelatex main.tex|，由 latexmk 调用 BibTeX 处理参考文献。
 \end{description}
 
 \section{其他}

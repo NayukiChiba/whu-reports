@@ -135,126 +135,21 @@ Tex Live自带的编辑器不太好用，个人一般使用VSCode配合LaTeX Wor
   \label{fig:2-vscode-conf}
 \end{figure}
 
-在JSON文件内输入以下内容：
-
-由于PDF内代码不好复制，JSON内容请参考：\url{https://zhuanlan.zhihu.com/p/166523064}\quad \textbf{6.1 LaTeX配置代码展示}处
+本项目已提供工作区配置 \texttt{.vscode/settings.json}。用 VS Code 打开项目根目录后，选择 \texttt{latexmk (XeLaTeX)} 配方即可。若需在其他项目中复用，可参考下面的配置。
 
 \begin{lstlisting}[language=json]
-  {
-    "latex-workshop.latex.autoBuild.run": "never",
-    "latex-workshop.showContextMenu": true,
-    "latex-workshop.intellisense.package.enabled": true,
-    "latex-workshop.message.error.show": false,
-    "latex-workshop.message.warning.show": false,
-    "latex-workshop.latex.tools": [
-        {
-            "name": "xelatex",
-            "command": "xelatex",
-            "args": [
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-file-line-error",
-                "%DOCFILE%"
-            ]
-        },
-        {
-            "name": "pdflatex",
-            "command": "pdflatex",
-            "args": [
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-file-line-error",
-                "%DOCFILE%"
-            ]
-        },
-        {
-            "name": "latexmk",
-            "command": "latexmk",
-            "args": [
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-file-line-error",
-                "-pdf",
-                "-outdir=%OUTDIR%",
-                "%DOCFILE%"
-            ]
-        },
-        {
-            "name": "bibtex",
-            "command": "bibtex",
-            "args": [
-                "%DOCFILE%"
-            ]
-        }
-    ],
-    "latex-workshop.latex.recipes": [
-        {
-            "name": "XeLaTeX",
-            "tools": [
-                "xelatex"
-            ]
-        },
-        {
-            "name": "PDFLaTeX",
-            "tools": [
-                "pdflatex"
-            ]
-        },
-        {
-            "name": "BibTeX",
-            "tools": [
-                "bibtex"
-            ]
-        },
-        {
-            "name": "LaTeXmk",
-            "tools": [
-                "latexmk"
-            ]
-        },
-        {
-            "name": "xelatex -> bibtex -> xelatex*2",
-            "tools": [
-                "xelatex",
-                "bibtex",
-                "xelatex",
-                "xelatex"
-            ]
-        },
-        {
-            "name": "pdflatex -> bibtex -> pdflatex*2",
-            "tools": [
-                "pdflatex",
-                "bibtex",
-                "pdflatex",
-                "pdflatex"
-            ]
-        },
-    ],
-    "latex-workshop.latex.clean.fileTypes": [
-        "*.aux",
-        "*.bbl",
-        "*.blg",
-        "*.idx",
-        "*.ind",
-        "*.lof",
-        "*.lot",
-        "*.out",
-        "*.toc",
-        "*.acn",
-        "*.acr",
-        "*.alg",
-        "*.glg",
-        "*.glo",
-        "*.gls",
-        "*.ist",
-        "*.fls",
-        "*.log",
-        "*.fdb_latexmk"
-    ],
-    "latex-workshop.latex.autoClean.run": "onFailed",
-    "latex-workshop.latex.recipe.default": "lastUsed",
-    "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click"
+{
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.recipes": [
+    { "name": "latexmk (XeLaTeX)", "tools": ["latexmk-xe"] }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk-xe",
+      "command": "latexmk",
+      "args": ["-cd", "-xelatex", "%DOC%"]
+    }
+  ]
 }
 \end{lstlisting}
 
@@ -285,7 +180,7 @@ Tex Live自带的编辑器不太好用，个人一般使用VSCode配合LaTeX Wor
   \label{fig:2-vscode-open-file}
 \end{figure}
 
-由于项目中会涉及参考文献的引用（.bib的编译），故而选择xelatex -> bibtex -> xelatex*2编译链。
+选择 \texttt{latexmk (XeLaTeX)}，由 latexmk 自动运行 BibTeX 并更新交叉引用。输出文件为 \texttt{build/main.pdf}。
 
 \begin{figure}[htb]
   \centering

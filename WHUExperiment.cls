@@ -23,14 +23,11 @@
 
 \ExplSyntaxOff
 
-\LoadClass[zihao=-4,a4paper,oneside]{ctexbook}
-%\setmainfont{Times New Roman}
-
-\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexbook}}
-\ProcessOptions
-\newif\ifprint\printfalse
+\newif\ifprint
 \DeclareOption{forprint}{\printtrue}
-\ProcessOptions
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexbook}}
+\ProcessOptions\relax
+\LoadClass[zihao=-4,a4paper,oneside]{ctexbook}
 
 \usepackage[dvipsnames, svgnames, x11names]{xcolor}
 
@@ -39,13 +36,13 @@
 \RequirePackage{float}
 \RequirePackage{subcaption}
 
-\hypersetup{pdfencoding=auto}  %%% 邓东升修改
+\hypersetup{pdfencoding=auto,hypertexnames=false}  %%% 邓东升修改
  \ifprint
  \hypersetup{hidelinks}
  \else
 \hypersetup{citecolor=magenta,linkcolor=blue}
 \fi
-\RequirePackage[top=2.5truecm,bottom=2truecm,left=3truecm,right=3truecm,includefoot,xetex]{geometry}    % 页面设置%
+\RequirePackage[top=2.5truecm,bottom=2truecm,left=3truecm,right=3truecm,includefoot]{geometry}    % 页面设置%
 
 \newtoks\StudentNumber       %学号
 \newtoks\miji            %密级
@@ -101,7 +98,7 @@
 %    \vspace{4.2cm}
      \vfill\vfill\vfill
     {\songti\zihao{-3}
-    \begin{tabular}{cp{3cm}c}
+    \begin{tabular}{cp{5cm}c}
       \raisebox{-3ex}[0pt]{\makebox[3.5cm][s]{专\hfill 业\hfill 名\hfill 称\hfill:\hfill}} & { {}\raisebox{-3ex}[0pt]{\the\Cmajor}\hfill{}} & \\[3ex]
       \raisebox{-3ex}[0pt]{\makebox[3.5cm][s]{课\hfill 程\hfill 名\hfill 称\hfill:\hfill}} & {  {}\raisebox{-3ex}[0pt]{\the\Ccoursename}\hfill{}} & \\[3ex]
 	  \raisebox{-3ex}[0pt]{\makebox[3.5cm][s]{指\hfill 导\hfill 教\hfill 师\hfill:\hfill}} & { {}\raisebox{-3ex}[0pt]{\the\Csupervisor}\hfill{}} & \\[3ex]
@@ -124,7 +121,7 @@
   }
 
 %------------------------ Abstract & Keywords -------------------------
-\newcommand\usefonttimes{\fontencoding{T1}\fontfamily{ptm}\selectfont}
+\newcommand\usefonttimes{\rmfamily}
 \newcommand\cnabstractname{摘要}
 \newcommand\teachername{教师评语评分}
 \newcommand\enabstractname{ABSTRACT}
@@ -156,9 +153,12 @@
 	
 %%------------------------常用宏包-----------------------------------
 \RequirePackage{amssymb}
-\RequirePackage{unicode-math}
-% \RequirePackage[tbtags]{amsmath}
 \RequirePackage{mathtools}
+\RequirePackage[bold-style=ISO]{unicode-math}
+\setmainfont{texgyretermes}[
+  Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmathfont{texgyretermes-math.otf}
 \RequirePackage{extarrows}
 \RequirePackage{ragged2e} % for \RaggedRight macro
 \RequirePackage{booktabs}
@@ -362,7 +362,6 @@
 \renewcommand\cftaftertoctitle{\hfill}
  
 %%% ------ 脚注设置 ------- %%%%
-\RequirePackage{ctex}
 \RequirePackage{pifont}
 \RequirePackage[perpage,symbol*]{footmisc}
 \DefineFNsymbols{circled}{{\ding{192}}{\ding{193}}{\ding{194}}

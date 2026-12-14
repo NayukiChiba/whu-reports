@@ -194,22 +194,17 @@ content
 
 \subsection{字体样式}
 
-注意：部分字体不支持会出现Warning警告，请根据实际情况进行使用。
+不同字族提供的字形不同。下面列出默认字体中适合报告正文、标题和代码的常用字形。
 
-宋体\quad \textbf{粗体}\quad \textit{斜体}\quad \textbf{\textit{粗斜体}}。
+宋体\quad \textbf{宋体粗体}\quad {\heiti 黑体\quad \textbf{黑体粗体}}
 
-{\heiti 黑体\quad \textbf{粗体}\quad \textit{斜体}\quad \textbf{\textit{粗斜体}}}。
+{\fangsong 仿宋}\quad {\kaishu 楷书}
 
-{\fangsong 仿宋\quad \textbf{粗体}\quad \textit{斜体}\quad \textbf{\textit{粗斜体}}}。
+Serif\quad \textit{Italic}\quad \textbf{Bold}\quad \textbf{\textit{Bold Italic}}
 
-{\kaishu 楷书\quad \textbf{粗体}\quad \textit{斜体}\quad \textbf{\textit{粗斜体}}}。
+{\sffamily Sans\quad \textit{Italic}\quad \textbf{Bold}}
 
-Serif\quad \textit{Italic}\quad \textbf{Bold}\quad \textbf{\textit{BoldItalic}}
-
-{\sffamily Sans\quad \textit{Italic}\quad \textbf{Bold}\quad \textbf{\textit{BoldItalic}}}
-
-{\ttfamily Mono\quad \textit{Italic}\quad \textbf{Bold}\quad \textbf{\textit{BoldItalic}}}
-
+{\ttfamily Mono\quad \textbf{Bold}}
 
 \section{常用命令}
 
@@ -301,12 +296,12 @@ x = 1.
 
 \textbf{详细说明请见\ref{sec:table}节。}
 
-表格问题, 建议使用“三线表”, 如表 \ref{tab:1}。
+表格问题, 建议使用“三线表”, 如表 \ref{tab:three-line}。
 
 \begin{table}[htb]
 \centering
 \caption{一般三线表}
-\label{tab:1}
+\label{tab:three-line}
     \begin{tabular}{c c c c c c c c c c c}
     \hline
     123 & 4  & 5  & 123 & 4 & 5123 & 4 & 5 & 123 & 4 & 5\\

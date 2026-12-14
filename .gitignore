@@ -4,3 +4,6 @@
 *.synctex.gz
 *.thm
 *.toc
+
+# Local LaTeX output
+/build/
